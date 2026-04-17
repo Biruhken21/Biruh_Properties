@@ -7,7 +7,7 @@ const Hero = () => {
       <div className="absolute inset-0 z-0">
         <div className="absolute inset-0 bg-[#fcfcf9]/70 z-10" />
         <img 
-          src="/src/assets/properties/get us/get us-kasanchis/get-as-main.png" 
+          src="/properties/get us/get us-kasanchis/get-as-main.png" 
           alt="Luxury Property" 
           className="w-full h-full object-cover animate-slow-zoom opacity-25"
         />

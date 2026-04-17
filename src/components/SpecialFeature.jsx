@@ -9,7 +9,7 @@ const SpecialFeature = () => {
             <div className="absolute -top-10 -left-10 w-40 h-40 bg-accent/20 rounded-full blur-3xl" />
             <div className="relative rounded-[40px] overflow-hidden shadow-2xl leading-[0]">
               <img 
-                src="/src/assets/properties/jambo/jambo-kasanchis/general overview.png" 
+                src="/properties/jambo/jambo-kasanchis/general overview.png" 
                 alt="Jambo ARO Plaza" 
                 className="w-full h-auto"
               />
