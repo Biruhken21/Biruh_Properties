@@ -1,36 +1,36 @@
-export const realStates = [
+export const realEstates = [
   {
     id: 'enyi',
-    name: 'Enyi Real State',
-    description: 'An established real state developer in Ethiopia known for quality and community-focused projects.',
-    about: 'Enyi General business PLC is a flourishing company engaged in Real state, construction, materials, and agriculture. Established in 2001, the company has grown into a major multi-business firm. Enyi Real State, established in 2005 with technical support from Enyi Construction and 3F, specializes in building luxury homes and apartments with peculiar designs. Our mission is to provide quality housing while creating safe, favorable, and attractive environments. Currently, we develop luxury homes at Jimma Road and both luxury and moderately priced apartments at Bole Bulbula, satisfying the high demand for residential quality on a timely basis.',
+    name: 'Enyi Real Estate',
+    description: 'An established real estate developer in Ethiopia known for quality and community-focused projects.',
+    about: 'Enyi General business PLC is a flourishing company engaged in Real estate, construction, materials, and agriculture. Established in 2001, the company has grown into a major multi-business firm. Enyi Real Estate, established in 2005 with technical support from Enyi Construction and 3F, specializes in building luxury homes and apartments with peculiar designs. Our mission is to provide quality housing while creating safe, favorable, and attractive environments. Currently, we develop luxury homes at Jimma Road and both luxury and moderately priced apartments at Bole Bulbula, satisfying the high demand for residential quality on a timely basis.',
     sisterCompany: 'Enyi Construction',
     historicalProjects: ['Bole Palm Compound', 'Bole Bulbula Site 1', 'Gemo 1 Residential Village'],
     projects: ['Bole Bulbula Apartments', 'Stella Village (Gemo 2)']
   },
   {
     id: 'get-as',
-    name: 'Get-As Real State',
+    name: 'Get-As Real Estate',
     description: 'A division of Get-As International Plc., developing luxury villas and apartments built to international standards.',
-    about: 'Get-As Real State is the property development arm of Get-As International Plc. We specialize in luxury multi-tower complexes and premium villa settlements, setting new standards for urban living in Addis Ababa.',
+    about: 'Get-As Real Estate is the property development arm of Get-As International Plc. We specialize in luxury multi-tower complexes and premium villa settlements, setting new standards for urban living in Addis Ababa.',
     sisterCompany: 'Get-As International Plc',
     historicalProjects: ['Get-As Head Office', 'City Center Apartments', 'Bole Luxury Villas'],
     projects: ['Summit 72', 'City Gate Apartment (Kasanchis)']
   },
   {
     id: 'jambo',
-    name: 'Jambo Real State',
+    name: 'Jambo Real Estate',
     description: 'A leader in mixed-use residential and commercial buildings, part of Jambo Investment Group.',
-    about: 'Part of the Jambo Investment Group, Jambo Real State leverages 29 years of construction experience from Jambo Construction PLC. We have delivered over 16 major projects and 700+ apartment units, known for reliability and quality.',
+    about: 'Part of the Jambo Investment Group, Jambo Real Estate leverages 29 years of construction experience from Jambo Construction PLC. We have delivered over 16 major projects and 700+ apartment units, known for reliability and quality.',
     sisterCompany: 'Jambo Construction PLC',
     historicalProjects: ['Jambo Apartment 1-15', 'ARO Mixed Use Building', 'Bole High-Rise'],
     projects: ['Jambo ARO Plaza (Kasanchis)', 'Olympia-2 Apartment']
   },
   {
     id: 'metro',
-    name: 'Metro Real State',
+    name: 'Metro Real Estate',
     description: 'Focused on gated communities and premium locations in Addis Ababa.',
-    about: 'Metro Real State is a subsidiary of the legendary Kangaroo Industrial Group, which has more than 58 years of industrial excellence in Ethiopia. We bring that legacy of trust to the real state sector.',
+    about: 'Metro Real Estate is a subsidiary of the legendary Kangaroo Industrial Group, which has more than 58 years of industrial excellence in Ethiopia. We bring that legacy of trust to the real estate sector.',
     sisterCompany: 'Kangaroo Industrial Group S.C.',
     historicalProjects: ['Bole Palm Phase 1', 'Kangaroo Industrial Parks', 'Luxury Gated Community A'],
     projects: ['Bole Palm Gated Community']
@@ -40,7 +40,7 @@ export const realStates = [
 export const properties = [
   {
     id: 'enyi-bulbula',
-    realState: 'enyi',
+    realEstate: 'enyi',
     title: 'Bole Bulbula Apartment',
     location: 'Bole Bulbula',
     type: 'Apartment',
@@ -78,7 +78,7 @@ export const properties = [
   },
   {
     id: 'enyi-stella',
-    realState: 'enyi',
+    realEstate: 'enyi',
     title: 'Stella Village',
     location: 'Kara Kore (Gemo 2)',
     type: 'Villa & Apartment',
@@ -108,7 +108,7 @@ export const properties = [
   },
   {
     id: 'get-as-city-gate',
-    realState: 'get-as',
+    realEstate: 'get-as',
     title: 'City Gate Apartment',
     location: 'Kazanchis',
     type: 'Apartment',
@@ -143,7 +143,7 @@ export const properties = [
   },
   {
     id: 'get-as-summit',
-    realState: 'get-as',
+    realEstate: 'get-as',
     title: 'Summit 72',
     location: 'Summit (Semit-72)',
     type: 'Complex',
@@ -173,7 +173,7 @@ export const properties = [
   },
   {
     id: 'jambo-aro-plaza',
-    realState: 'jambo',
+    realEstate: 'jambo',
     title: 'Jambo ARO Plaza',
     location: 'Kazanchis (Near UN ECA)',
     type: 'Mixed-Use',
@@ -196,7 +196,7 @@ export const properties = [
   },
   {
     id: 'jambo-olympia',
-    realState: 'jambo',
+    realEstate: 'jambo',
     title: 'Olympia-2 Apartment',
     location: 'Bole (Behind Getu Center)',
     type: 'Apartment',
@@ -223,7 +223,7 @@ export const properties = [
   },
   {
     id: 'metro-palm',
-    realState: 'metro',
+    realEstate: 'metro',
     title: 'Bole Palm (Bulbula)',
     location: 'Bole Bulbula',
     type: 'Gated Community',
@@ -233,7 +233,7 @@ export const properties = [
       '/properties/metro/2-bd.png',
       '/properties/metro/3-bd.png'
     ],
-    details: 'Part of the 60,000 m² Bole Palm compound, Metro Real State offers exclusive privacy with only one apartment per floor. A gated community by Kangaroo Industrial Group.',
+    details: 'Part of the 60,000 m² Bole Palm compound, Metro Real Estate offers exclusive privacy with only one apartment per floor. A gated community by Kangaroo Industrial Group.',
     features: ['60,000 m² Compound', 'One Apartment per Floor', 'Townhouses & Villas', 'Trusted Kangaroo Group Brand'],
     unitTypes: [
       { name: '3-Bedroom', area: '123.1 m²', specs: 'Living (31m²), Kitchen (9m²)' },

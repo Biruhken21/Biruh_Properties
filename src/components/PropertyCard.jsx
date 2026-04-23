@@ -1,13 +1,17 @@
 import React from 'react';
+import { useLanguage } from '../LanguageContext';
 
 const PropertyCard = ({ property, onViewDetails }) => {
+  const { t } = useLanguage();
+
   return (
     <div className="group relative glass-dark rounded-3xl overflow-hidden hover:border-accent/40 transition-all duration-500 hover:-translate-y-2">
       {/* Property Image */}
-      <div className="aspect-[4/3] overflow-hidden relative">
+      <div className="aspect-video overflow-hidden relative">
         <img 
           src={property.image || 'https://placehold.co/600x400/101010/gold?text=Biruh+Properties'} 
           alt={property.title} 
+          loading="lazy"
           className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
         />
         <div className="absolute top-4 left-4 flex gap-2">
@@ -21,20 +25,20 @@ const PropertyCard = ({ property, onViewDetails }) => {
       </div>
 
       {/* Content */}
-      <div className="p-8">
-        <div className="flex justify-between items-start mb-2">
-          <h3 className="text-2xl font-bold tracking-tight text-neutral-900 group-hover:text-accent transition-colors">
+      <div className="p-6">
+        <div className="flex justify-between items-start mb-1">
+          <h3 className="text-xl font-black tracking-tight text-accent group-hover:text-white transition-colors uppercase">
             {property.title}
           </h3>
         </div>
         
-        <p className="text-neutral-500 text-sm mb-6 line-clamp-2 h-10">
+        <p className="text-white text-[11px] mb-4 line-clamp-2 h-8 font-medium">
           {property.details}
         </p>
 
         <div className="space-y-3 mb-8">
           {property.features.slice(0, 3).map((feature, i) => (
-            <div key={i} className="flex items-center gap-2 text-neutral-600 text-sm">
+            <div key={i} className="flex items-center gap-2 text-neutral-400 text-sm">
               <svg className="w-4 h-4 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7" />
               </svg>
@@ -47,7 +51,7 @@ const PropertyCard = ({ property, onViewDetails }) => {
           onClick={() => onViewDetails && onViewDetails(property)}
           className="w-full py-4 bg-[#f6f5ed] hover:bg-accent hover:text-black text-neutral-900 font-bold rounded-2xl transition-all duration-300 border border-neutral-200"
         >
-           View Details
+           {t('properties.viewDetails')}
         </button>
       </div>
     </div>

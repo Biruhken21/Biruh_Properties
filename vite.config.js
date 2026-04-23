@@ -14,7 +14,7 @@ export default defineConfig({
       manifest: {
         name: 'Biruh Properties',
         short_name: 'BiruhProp',
-        description: 'Elite Real State Marketing in Addis Ababa',
+        description: 'Elite Real Estate Marketing in Addis Ababa',
         theme_color: '#d4af37',
         background_color: '#fcfcf9',
         icons: [

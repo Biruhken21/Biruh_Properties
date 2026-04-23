@@ -2,10 +2,12 @@ import React, { useState } from 'react';
 import { properties } from '../data/properties';
 import PropertyCard from './PropertyCard';
 import PropertyDetailModal from './PropertyDetailModal';
+import { useLanguage } from '../LanguageContext';
 
 const PropertyGrid = ({ activeFilter, onFilterChange }) => {
   const [locationFilter, setLocationFilter] = useState('all');
   const [selectedProperty, setSelectedProperty] = useState(null);
+  const { t } = useLanguage();
 
   const handleViewDetails = (property) => {
     setSelectedProperty(property);
@@ -18,14 +20,14 @@ const PropertyGrid = ({ activeFilter, onFilterChange }) => {
   };
 
   const filteredProperties = properties.filter(p => {
-    const devMatch = activeFilter === 'all' || p.realState === activeFilter;
+    const devMatch = activeFilter === 'all' || p.realEstate === activeFilter;
     const locMatch = locationFilter === 'all' || p.location === locationFilter;
     return devMatch && locMatch;
   });
 
   const locations = ['all', ...new Set(properties.map(p => p.location))];
   const realEstatesList = [
-    { id: 'all', label: 'All Estates' },
+    { id: 'all', label: t('nav.allDevelopers') },
     { id: 'enyi', label: 'Enyi' },
     { id: 'get-as', label: 'Get-As' },
     { id: 'metro', label: 'Metro' },
@@ -34,14 +36,14 @@ const PropertyGrid = ({ activeFilter, onFilterChange }) => {
 
   return (
     <section id="properties" className="py-12 bg-[#fcfcf9] scroll-mt-20">
-      <div className="container mx-auto px-6">
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-10">
+      <div className="container mx-auto px-10 md:px-20 lg:px-32 max-w-7xl">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-20 gap-10">
           <div>
             <h2 className="text-4xl md:text-5xl font-black mb-6 tracking-tighter text-neutral-900">
-              Discover <span className="text-accent">Premium</span> Real States
+              {t('properties.title')} <span className="text-accent">Premium</span> {t('properties.subtitle')}
             </h2>
             <p className="text-neutral-500 max-w-xl text-lg font-medium">
-              Explore our curated selection of premium apartments and luxury villas from Addis Ababa's most trusted real state companies.
+              Explore our curated selection of premium apartments and luxury villas from Addis Ababa's most trusted real estate companies.
             </p>
           </div>
           
@@ -63,7 +65,7 @@ const PropertyGrid = ({ activeFilter, onFilterChange }) => {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 justify-items-center">
           {filteredProperties.map(property => (
             <PropertyCard 
               key={property.id} 

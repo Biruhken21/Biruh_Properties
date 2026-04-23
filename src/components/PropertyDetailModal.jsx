@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { realStates } from '../data/properties';
+import { realEstates } from '../data/properties';
 
 const PropertyDetailModal = ({ property, onClose }) => {
   const [activeImage, setActiveImage] = useState(0);
@@ -8,7 +8,7 @@ const PropertyDetailModal = ({ property, onClose }) => {
   if (!property) return null;
 
   const galleryImages = property.images || [property.image];
-  const realStateInfo = realStates.find(re => re.id === property.realState);
+  const realEstateInfo = realEstates.find(re => re.id === property.realEstate);
 
   const tabs = [
     { id: 'overview', label: 'Overview' },
@@ -188,11 +188,11 @@ const PropertyDetailModal = ({ property, onClose }) => {
                 </div>
               )}
 
-              {activeTab === 'about' && realStateInfo && (
+              {activeTab === 'about' && realEstateInfo && (
                 <div className="max-w-4xl animate-in fade-in slide-in-from-left-4 duration-500">
-                  <h3 className="text-3xl font-black mb-8 text-neutral-900 uppercase">About {realStateInfo.name}</h3>
+                  <h3 className="text-3xl font-black mb-8 text-neutral-900 uppercase">About {realEstateInfo.name}</h3>
                   <p className="text-xl text-neutral-600 leading-loose">
-                    {realStateInfo.about}
+                    {realEstateInfo.about}
                   </p>
                   <div className="mt-12 p-10 bg-neutral-50 rounded-[2.5rem] border border-neutral-100">
                      <h4 className="text-xs font-black uppercase tracking-[0.3em] text-neutral-400 mb-4">Core Mission</h4>
@@ -201,13 +201,13 @@ const PropertyDetailModal = ({ property, onClose }) => {
                 </div>
               )}
 
-              {activeTab === 'sister' && realStateInfo && (
+              {activeTab === 'sister' && realEstateInfo && (
                 <div className="max-w-4xl animate-in fade-in slide-in-from-left-4 duration-500">
                   <h3 className="text-3xl font-black mb-8 text-neutral-900 uppercase">Corporate Family</h3>
                   <div className="p-8 bg-neutral-900 rounded-[2.5rem] text-white flex items-center justify-between">
                     <div>
                       <span className="text-accent text-xs font-black uppercase tracking-widest mb-2 block">Primary Partner</span>
-                      <h4 className="text-2xl font-black">{realStateInfo.sisterCompany}</h4>
+                      <h4 className="text-2xl font-black">{realEstateInfo.sisterCompany}</h4>
                     </div>
                     <div className="w-16 h-16 bg-white/10 rounded-2xl flex items-center justify-center">
                        <svg className="w-8 h-8 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -216,17 +216,17 @@ const PropertyDetailModal = ({ property, onClose }) => {
                     </div>
                   </div>
                   <p className="mt-8 text-neutral-600 text-lg leading-relaxed">
-                    Through our strategic partnership with {realStateInfo.sisterCompany}, we ensure supply chain reliability 
+                    Through our strategic partnership with {realEstateInfo.sisterCompany}, we ensure supply chain reliability 
                     and construction quality that stands the test of time.
                   </p>
                 </div>
               )}
 
-              {activeTab === 'projects' && realStateInfo && (
+              {activeTab === 'projects' && realEstateInfo && (
                 <div className="animate-in fade-in slide-in-from-left-4 duration-500">
                   <h3 className="text-3xl font-black mb-12 text-neutral-900 uppercase text-center">Successfully Delivered Projects</h3>
                   <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                    {realStateInfo.historicalProjects?.map((proj, idx) => (
+                    {realEstateInfo.historicalProjects?.map((proj, idx) => (
                       <div key={idx} className="p-8 bg-neutral-50 rounded-3xl border border-neutral-100 hover:border-accent transition-all group">
                          <div className="w-12 h-12 bg-white rounded-xl flex items-center justify-center mb-6 shadow-sm group-hover:scale-110 transition-transform">
                             <span className="text-accent font-black">{idx + 1}</span>

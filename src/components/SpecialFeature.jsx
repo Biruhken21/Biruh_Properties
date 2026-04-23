@@ -11,6 +11,7 @@ const SpecialFeature = () => {
               <img 
                 src="/properties/jambo/jambo-kasanchis/general overview.png" 
                 alt="Jambo ARO Plaza" 
+                loading="lazy"
                 className="w-full h-auto"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-10">

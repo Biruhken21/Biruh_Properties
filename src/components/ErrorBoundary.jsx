@@ -7,7 +7,7 @@ class ErrorBoundary extends React.Component {
   }
 
   static getDerivedStateFromError(error) {
-    return { hasError: true };
+    return { hasError: true, error };
   }
 
   componentDidCatch(error, errorInfo) {
@@ -18,7 +18,7 @@ class ErrorBoundary extends React.Component {
     if (this.state.hasError) {
       return (
         <div className="min-h-screen bg-[#fcfcf9] flex items-center justify-center p-6 text-center">
-          <div className="max-w-md">
+          <div className="max-w-2xl">
             <div className="w-20 h-20 bg-accent/20 rounded-full flex items-center justify-center mx-auto mb-8 animate-pulse">
               <span className="text-4xl text-accent">⚠️</span>
             </div>

@@ -1,32 +1,32 @@
 import React, { useState } from 'react';
 import { properties } from '../data/properties';
+import { useLanguage } from '../LanguageContext';
 
 const ContactForm = () => {
+  const { t } = useLanguage();
   const propertyList = properties.map(p => p.title);
-  const services = ['Real State Inquiry', 'Property Valuation', 'Website Development', 'Mobile App Development', 'Marketing Consultation'];
+  const services = ['Real Estate Inquiry', 'Property Valuation', 'Website Development', 'Mobile App Development', 'Marketing Consultation'];
   
-  const [status, setStatus] = useState('idle'); // idle, loading, success, error
+  const [status, setStatus] = useState('idle'); // idle, sending, success, error
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setStatus('loading');
+    setStatus('sending');
     
     const formData = new FormData(e.target);
     const data = Object.fromEntries(formData.entries());
-    
-    // Choose between Formspree and FormSubmit based on availability
-    const endpoint = import.meta.env.VITE_FORMSPREED_ID 
-      ? `https://formspree.io/f/${import.meta.env.VITE_FORMSPREED_ID}`
-      : `https://formsubmit.co/ajax/${import.meta.env.VITE_FORM_EMAIL || 'biruhpropertiesinfo@gmail.com'}`;
 
     try {
-      const response = await fetch(endpoint, {
-        method: 'POST',
+      const response = await fetch("https://formsubmit.co/ajax/biruhproperties@gmail.com", {
+        method: "POST",
         headers: { 
-          'Content-Type': 'application/json',
-          'Accept': 'application/json'
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
         },
-        body: JSON.stringify(data)
+        body: JSON.stringify({
+          ...data,
+          _subject: `New Inquiry from ${data.name}`
+        })
       });
 
       if (response.ok) {
@@ -41,15 +41,15 @@ const ContactForm = () => {
   };
 
   return (
-    <section id="contact" className="py-16 bg-[#f6f5ed]">
+    <section id="contact" className="py-24 bg-[#f6f5ed]">
       <div className="container mx-auto px-6">
         <div className="max-w-6xl mx-auto glass rounded-[60px] overflow-hidden border border-neutral-100 shadow-2xl">
           <div className="flex flex-col lg:flex-row">
             {/* Left Column: Info */}
             <div className="lg:w-1/2 p-12 md:p-20 bg-accent text-neutral-900">
               <h2 className="text-5xl md:text-7xl font-black mb-10 tracking-tighter leading-tight">
-                Let's Find Your <br />
-                <span className="text-black/60">Dream Home</span>
+                {t('contact.title')} <br />
+                <span className="text-black/60">Biruh Properties</span>
               </h2>
               
               <p className="text-lg font-bold mb-12 opacity-80 uppercase tracking-widest">
@@ -65,7 +65,7 @@ const ContactForm = () => {
                   </div>
                   <div>
                     <h4 className="text-sm font-black uppercase text-black/50 tracking-widest mb-1">Email Details</h4>
-                    <p className="text-xl font-bold">biruhpropertiesinfo@gmail.com</p>
+                    <p className="text-xl font-bold">biruhproperties@gmail.com</p>
                   </div>
                 </div>
                 
@@ -108,72 +108,79 @@ const ContactForm = () => {
             {/* Right Column: Form */}
             <div className="lg:w-1/2 p-12 md:p-20 bg-neutral-50">
               <div className="mb-12">
-                <h3 className="text-3xl font-black text-neutral-900 mb-4 tracking-tight">Send a Message</h3>
+                <h3 className="text-3xl font-black text-neutral-900 mb-4 tracking-tight">{t('contact.subtitle')}</h3>
                 <p className="text-neutral-500 font-medium">Inquire about properties or software services.</p>
               </div>
 
-              {status === 'success' ? (
-                <div className="py-20 text-center animate-fade-in">
-                  <div className="w-20 h-20 bg-accent/20 rounded-full flex items-center justify-center mx-auto mb-6">
-                    <svg className="w-10 h-10 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M5 13l4 4L19 7" />
-                    </svg>
+              <form onSubmit={handleSubmit} className="space-y-6">
+                {status === 'success' && (
+                  <div className="p-6 bg-accent/20 border border-accent/40 rounded-3xl animate-fade-in flex items-center gap-4 mb-8">
+                    <div className="w-10 h-10 bg-accent rounded-full flex items-center justify-center flex-shrink-0 shadow-lg">
+                      <svg className="w-6 h-6 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M5 13l4 4L19 7" />
+                      </svg>
+                    </div>
+                    <div>
+                      <h4 className="text-sm font-black text-neutral-900 uppercase tracking-tight">{t('contact.success')}</h4>
+                      <p className="text-xs text-neutral-600 font-medium">Thank you for reaching out. We will get back to you shortly.</p>
+                    </div>
                   </div>
-                  <h4 className="text-2xl font-black text-neutral-900 mb-2 uppercase">Message Sent!</h4>
-                  <p className="text-neutral-500 mb-8">Thank you for reaching out. We will get back to you shortly.</p>
-                  <button onClick={() => setStatus('idle')} className="text-accent font-black uppercase tracking-widest text-xs hover:underline">Send another message</button>
+                )}
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div className="space-y-2">
+                    <label className="text-xs font-bold uppercase text-neutral-500 tracking-widest">{t('contact.name')}</label>
+                    <input type="text" name="name" className="w-full bg-white border border-neutral-200 rounded-2xl px-6 py-4 focus:border-accent outline-none transition-all text-neutral-900 font-medium" placeholder="Your Name" required />
+                  </div>
+                  <div className="space-y-2">
+                    <label className="text-xs font-bold uppercase text-neutral-500 tracking-widest">{t('contact.phone')}</label>
+                    <input type="tel" name="phone" className="w-full bg-white border border-neutral-200 rounded-2xl px-6 py-4 focus:border-accent outline-none transition-all text-neutral-900 font-medium" placeholder="+251 ..." required />
+                  </div>
                 </div>
-              ) : (
-                <form onSubmit={handleSubmit} className="space-y-6">
-                  <div className="grid grid-cols-2 gap-6">
-                    <div className="space-y-2">
-                      <label className="text-xs font-bold uppercase text-neutral-500 tracking-widest">Full Name</label>
-                      <input type="text" name="name" className="w-full bg-white border border-neutral-200 rounded-2xl px-6 py-4 focus:border-accent outline-none transition-all text-neutral-900 font-medium" placeholder="Your Name" required />
-                    </div>
-                    <div className="space-y-2">
-                      <label className="text-xs font-bold uppercase text-neutral-500 tracking-widest">Inquiry Type</label>
-                      <select name="service" className="w-full bg-white border border-neutral-200 rounded-2xl px-6 py-4 focus:border-accent outline-none transition-all text-neutral-900 font-medium appearance-none cursor-pointer">
-                        {services.map(s => <option key={s} value={s}>{s}</option>)}
-                      </select>
-                    </div>
-                  </div>
 
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div className="space-y-2">
-                      <label className="text-xs font-bold uppercase text-neutral-500 tracking-widest">Property of Interest</label>
-                      <select name="property" className="w-full bg-white border border-neutral-200 rounded-2xl px-6 py-4 focus:border-accent outline-none transition-all text-neutral-900 font-medium appearance-none cursor-pointer">
-                        <option value="none">Choose a Site...</option>
-                        {propertyList.map(title => <option key={title} value={title}>{title}</option>)}
-                      </select>
-                  </div>
-
-                  <div className="space-y-2">
-                    <label className="text-xs font-bold uppercase text-neutral-500 tracking-widest">Email Address</label>
+                    <label className="text-xs font-bold uppercase text-neutral-500 tracking-widest">{t('contact.email')}</label>
                     <input type="email" name="email" className="w-full bg-white border border-neutral-200 rounded-2xl px-6 py-4 focus:border-accent outline-none transition-all text-neutral-900 font-medium" placeholder="example@email.com" required />
                   </div>
-
                   <div className="space-y-2">
-                    <label className="text-xs font-bold uppercase text-neutral-500 tracking-widest">Your Message</label>
-                    <textarea name="message" rows="4" className="w-full bg-white border border-neutral-200 rounded-2xl px-6 py-4 focus:border-accent outline-none transition-all text-neutral-900 font-medium resize-none" placeholder="I am interested in..." required></textarea>
+                    <label className="text-xs font-bold uppercase text-neutral-500 tracking-widest">{t('contact.service')}</label>
+                    <select name="service" className="w-full bg-white border border-neutral-200 rounded-2xl px-6 py-4 focus:border-accent outline-none transition-all text-neutral-900 font-medium appearance-none cursor-pointer">
+                      {services.map(s => <option key={s} value={s}>{s}</option>)}
+                    </select>
                   </div>
+                </div>
 
-                  <button 
-                    type="submit" 
-                    disabled={status === 'loading'}
-                    className={`w-full py-5 bg-black text-white font-black uppercase tracking-widest rounded-2xl transition-all shadow-xl flex items-center justify-center gap-4 ${status === 'loading' ? 'opacity-70 cursor-not-allowed' : 'hover:bg-neutral-800'}`}
-                  >
-                    {status === 'loading' ? (
-                      <>
-                        <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                        Processing...
-                      </>
-                    ) : 'Send Inquiry Now'}
-                  </button>
-                  
-                  {status === 'error' && (
-                    <p className="text-red-500 text-xs font-bold text-center mt-4">Failed to send message. Please try again or call us directly.</p>
-                  )}
-                </form>
-              )}
+                <div className="space-y-2">
+                    <label className="text-xs font-bold uppercase text-neutral-500 tracking-widest">{t('contact.property')}</label>
+                    <select name="property" className="w-full bg-white border border-neutral-200 rounded-2xl px-6 py-4 focus:border-accent outline-none transition-all text-neutral-900 font-medium appearance-none cursor-pointer">
+                      <option value="none">Choose a Site...</option>
+                      {propertyList.map(title => <option key={title} value={title}>{title}</option>)}
+                    </select>
+                </div>
+
+                <div className="space-y-2">
+                  <label className="text-xs font-bold uppercase text-neutral-500 tracking-widest">{t('contact.message')}</label>
+                  <textarea name="message" rows="4" className="w-full bg-white border border-neutral-200 rounded-2xl px-6 py-4 focus:border-accent outline-none transition-all text-neutral-900 font-medium resize-none" placeholder="I am interested in..." required></textarea>
+                </div>
+
+                <button 
+                  type="submit" 
+                  disabled={status === 'sending'}
+                  className={`w-full py-5 bg-black text-white font-black uppercase tracking-widest rounded-2xl transition-all shadow-xl flex items-center justify-center gap-4 ${status === 'sending' ? 'opacity-70 cursor-not-allowed' : 'hover:bg-neutral-800'}`}
+                >
+                  {status === 'sending' ? (
+                    <>
+                      <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                      {t('contact.sending')}
+                    </>
+                  ) : t('contact.send')}
+                </button>
+                
+                {status === 'error' && (
+                  <p className="text-red-500 text-xs font-bold text-center mt-4">{t('contact.error')}</p>
+                )}
+              </form>
               
               <div className="mt-12 pt-12 border-t border-neutral-200 text-center">
                 <p className="text-neutral-500 mb-6 font-bold uppercase text-xs tracking-[0.3em]">Direct Consultation</p>
